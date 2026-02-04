@@ -1,0 +1,9 @@
+import connectToMongo from '$lib/connection/mongodb';
+import type { Handle } from '@sveltejs/kit';
+
+export const handle: Handle = async ({ event, resolve }) => {
+	await connectToMongo();
+
+	const response = await resolve(event);
+	return response;
+};
